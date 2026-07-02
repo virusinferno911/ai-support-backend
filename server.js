@@ -5,7 +5,13 @@ const { createClient } = require('@supabase/supabase-js');
 const { GoogleGenAI } = require('@google/genai');
 
 const app = express();
-app.use(cors());
+const corsOptions = {
+  origin: 'https://meridian.virusinferno.xyz',
+  methods: 'GET,POST',
+  optionsSuccessStatus: 200
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 
 const supabase = createClient(
