@@ -91,6 +91,17 @@ app.get('/api/tickets', async (req, res) => {
     res.status(500).json({ error: "Internal Server Error" });
   }
 });
+app.get('/api/ping', (req, res) => {
+  res.status(200).json({ status: 'awake' });
+});
+
+const pingInterval = 10 * 60 * 1000;
+setInterval(() => {
+  const url = process.env.RENDER_EXTERNAL_URL || `http://localhost:${PORT}`;
+  fetch(`${url}/api/ping`)
+    .then(res => console.log(`[Keep-Awake] Pinged successfully: ${res.status}`))
+    .catch(err => console.error('[Keep-Awake] Ping failed:', err));
+}, pingInterval);
 app.listen(PORT, () => {
-  console.log(`🚀 AI Support Backend running on port ${PORT}`);
+  console.log(` AI Support Backend running on port ${PORT}`);
 });
